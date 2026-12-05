@@ -235,6 +235,15 @@ export const APPS: AppLink[] = [
     icon: '🎵',
     image: '/listening-room-logo.webp',
     color: 'purple'
+  },
+  {
+    id: 'kodaly-classroom',
+    title: 'Kodály Classroom',
+    url: 'https://kodaly-classroom.learningarcade.uk/',
+    category: 'Music',
+    description: 'Sing along with interactive scores, practise solfa and hand signs, and print rhythm flashcards.',
+    icon: '🎶',
+    color: 'purple'
   }
 ];
 
