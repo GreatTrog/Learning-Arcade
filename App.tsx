@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { APPS, CATEGORIES } from './constants';
 import { Category } from './types';
 import AppCard from './components/AppCard';
@@ -9,20 +9,24 @@ import {
   Music
 } from 'lucide-react';
 
+const normalizeSearch = (value: string) =>
+  value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+const appGroups = CATEGORIES.filter(category => category.value !== 'All').map(category => ({
+  ...category,
+  apps: APPS.filter(app => app.category === category.value)
+    .sort((first, second) => first.title.localeCompare(second.title, 'en'))
+    .map(app => ({ app, searchText: normalizeSearch(`${app.title} ${app.description}`) })),
+}));
+
 const App: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const [searchTerm, setSearchTerm] = useState('');
-  const [filteredApps, setFilteredApps] = useState(APPS);
-
-  useEffect(() => {
-    const results = APPS.filter(app => {
-      const matchesCategory = selectedCategory === 'All' || app.category === selectedCategory;
-      const matchesSearch = app.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                            app.description.toLowerCase().includes(searchTerm.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-    setFilteredApps(results);
-  }, [selectedCategory, searchTerm]);
+  const query = normalizeSearch(searchTerm.trim());
+  const visibleGroups = appGroups
+    .filter(group => selectedCategory === 'All' || group.value === selectedCategory)
+    .map(group => ({ ...group, apps: group.apps.filter(({ searchText }) => searchText.includes(query)) }))
+    .filter(group => group.apps.length > 0);
 
   const getCategoryIcon = (value: Category, size = 16) => {
     switch (value) {
@@ -138,7 +142,8 @@ const App: React.FC = () => {
               </div>
               <input
                 type="text"
-                placeholder="Search games..."
+                placeholder="Search apps..."
+                aria-label="Search apps"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-3 pr-4 py-2 lg:py-3 w-full rounded-xl outline-none transition-all font-semibold text-brandNavy placeholder:text-midGrey/60 placeholder:font-normal bg-transparent text-sm lg:text-base"
@@ -179,17 +184,25 @@ const App: React.FC = () => {
         </section>
 
         {/* Grid */}
-        <main className="mb-16">
-          {filteredApps.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8 md:gap-10">
-              {filteredApps.map((app) => (
-                <AppCard key={app.id} app={app} />
-              ))}
-            </div>
+        <main className="mb-16 space-y-12">
+          {visibleGroups.length > 0 ? (
+            visibleGroups.map(group => (
+              <section key={group.value} aria-labelledby={`group-${group.value}`}>
+                <h2 id={`group-${group.value}`} className="mb-5 flex items-center gap-2 text-2xl font-black text-brandNavy">
+                  {getCategoryIcon(group.value, 22)}
+                  {group.label}
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8 md:gap-10">
+                  {group.apps.map(({ app }) => (
+                    <AppCard key={app.id} app={app} />
+                  ))}
+                </div>
+              </section>
+            ))
           ) : (
             <div className="text-center py-20 bg-white/50 rounded-3xl border-2 border-dashed border-[#E9EDF5]">
               <div className="text-6xl mb-4">🤔</div>
-              <h3 className="text-2xl font-bold text-brandNavy mb-2">No games found</h3>
+              <h2 className="text-2xl font-bold text-brandNavy mb-2">No apps found</h2>
               <p className="text-midGrey">Try changing the category or search term!</p>
               <button 
                 onClick={() => {setSelectedCategory('All'); setSearchTerm('');}}
