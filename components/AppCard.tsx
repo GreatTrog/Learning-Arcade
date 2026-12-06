@@ -33,6 +33,10 @@ const AppCard: React.FC<AppCardProps> = ({ app }) => {
       cardBg: 'bg-tintMusic border-[#E8D9FF] hover:shadow-brandLavender/5 hover:border-brandLavender/30',
       textAccent: 'text-brandLavender',
     },
+    emerald: {
+      cardBg: 'bg-tintComputing border-[#B9E8D1] hover:shadow-brandEmerald/5 hover:border-brandEmerald/30',
+      textAccent: 'text-brandEmerald',
+    },
   };
 
   const currentTheme = cardThemeMap[app.color] || cardThemeMap.blue;

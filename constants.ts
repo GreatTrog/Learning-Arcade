@@ -2,6 +2,15 @@ import { AppLink, Category } from './types';
 
 export const APPS: AppLink[] = [
   {
+    id: 'datalab',
+    title: 'Datalab',
+    url: 'https://datalab.learningarcade.uk/',
+    category: 'Computing',
+    description: 'Explore data with Datalab.',
+    icon: '💻',
+    color: 'emerald'
+  },
+  {
     id: 'capital-crusaders',
     title: 'Capital Crusaders',
     url: 'https://greattrog.github.io/Capital_Crusaders/',
@@ -256,4 +265,5 @@ export const CATEGORIES: { label: string; value: Category; color: string }[] = [
   { label: 'History Heroes', value: 'History', color: 'slate' },
   { label: 'Tools', value: 'Admin', color: 'orange' },
   { label: 'Music Makers', value: 'Music', color: 'purple' },
+  { label: 'Computing Creators', value: 'Computing', color: 'emerald' },
 ];

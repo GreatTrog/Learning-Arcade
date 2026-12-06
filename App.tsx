@@ -6,7 +6,7 @@ import Footer from './components/Footer';
 import { 
   Sparkles, Rocket, Search, Gamepad2, Calculator, BookOpen, 
   Beaker, Compass, Wrench, GraduationCap, BarChart3, Shield, Award,
-  Music
+  Music, Monitor
 } from 'lucide-react';
 
 const normalizeSearch = (value: string) =>
@@ -37,6 +37,7 @@ const App: React.FC = () => {
       case 'History': return <Compass size={size} />;
       case 'Admin': return <Wrench size={size} />;
       case 'Music': return <Music size={size} />;
+      case 'Computing': return <Monitor size={size} />;
       default: return <Sparkles size={size} />;
     }
   };
@@ -76,6 +77,7 @@ const App: React.FC = () => {
               if (cat.value === 'History') selectedClass = 'bg-brandPurple text-white shadow-md shadow-brandPurple/20';
               if (cat.value === 'Admin') selectedClass = 'bg-brandOrange text-white shadow-md shadow-brandOrange/20';
               if (cat.value === 'Music') selectedClass = 'bg-brandLavender text-white shadow-md shadow-brandLavender/20';
+              if (cat.value === 'Computing') selectedClass = 'bg-brandEmerald text-white shadow-md shadow-brandEmerald/20';
               
               return (
                 <button

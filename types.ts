@@ -1,4 +1,4 @@
-export type Category = 'All' | 'Maths' | 'English' | 'Admin' | 'Science' | 'History' | 'Music';
+export type Category = 'All' | 'Maths' | 'English' | 'Admin' | 'Science' | 'History' | 'Music' | 'Computing';
 
 export interface AppLink {
   id: string;
