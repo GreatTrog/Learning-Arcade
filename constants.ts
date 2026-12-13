@@ -58,6 +58,16 @@ export const APPS: AppLink[] = [
     color: 'blue'
   },
   {
+    id: 'geometry-explorer',
+    title: 'Geometry Explorer',
+    url: 'https://geometry-explorer.learningarcade.uk/',
+    category: 'Maths',
+    description: 'Explore 2D shapes, investigate 3D solids, measure angles and build folding nets through interactive activities. Develop geometry skills with hands-on exploration, practice and challenges tailored to Years 3–6 and beyond.',
+    icon: '📐',
+    image: '/assets/geometry-explorer-logo.svg',
+    color: 'blue'
+  },
+  {
     id: 'roman-numerals',
     title: 'Roman Numeral Workshop',
     url: 'https://greattrog.github.io/Roman-Numeral-Workshop/',
