@@ -206,6 +206,16 @@ export const APPS: AppLink[] = [
     color: 'slate'
   },
   {
+    id: 'maya-architect',
+    title: 'Maya Architect',
+    url: 'https://maya-architect.learningarcade.uk/',
+    category: 'History',
+    description: 'Scout new land, gather materials and trade to grow a settlement and build a stepped pyramid in this game inspired by Classic-period Maya life.',
+    icon: '🛕',
+    image: '/maya-architect-logo.png',
+    color: 'slate'
+  },
+  {
     id: 'voxel-cad',
     title: 'Voxel CAD',
     url: 'https://voxelcad.learningarcade.uk',
