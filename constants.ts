@@ -149,12 +149,23 @@ export const APPS: AppLink[] = [
     color: 'green'
   },
   {
-    id: 'roll-of-heroes',
-    title: 'The Roll of Heroes',
-    url: 'https://the-roll-of-heroes.vercel.app',
+    id: 'orbit',
+    title: 'Orbit',
+    url: 'https://orbit.learningarcade.uk/',
+    category: 'Science',
+    description: 'An Earth, Moon and Solar system simulator for exploring day and night, the seasons and phases of the moon and movement of the planets.',
+    icon: '🪐',
+    image: '/orbit.svg',
+    color: 'green'
+  },
+  {
+    id: 'dnd-game-manager',
+    title: 'D&D Game Manager',
+    url: 'https://dnd-game-manager.learningarcade.uk/',
     category: 'Admin',
-    description: 'A tool for creating D&D character profiles',
-    icon: '🦸',
+    description: 'A campaign manager for Dungeons and Dragons club, with built-in character sheet generator.',
+    icon: '🎲',
+    image: '/d20.png',
     color: 'orange'
   },
   {
